@@ -1,0 +1,12 @@
+<h2>Détail du Jardin</h2>
+
+<div *ngIf="jardin">
+  <p><strong>ID :</strong> {{ jardin.id }}</p>
+  <p><strong>Adresse :</strong> {{ jardin.adresse }}</p>
+  <p><strong>Surface :</strong> {{ jardin.surface }}</p>
+  <p><strong>Date Entretien :</strong> {{ jardin.dateEntretien | date }}</p>
+  <p><strong>Statut :</strong> {{ jardin.statut ? 'Actif' : 'Inactif' }}</p>
+
+  <button routerLink="/list-jardin-chaima">Retour</button>
+  <button [routerLink]="['/modifier-jardin-chaima', jardin.id]">Modifier</button>
+</div>

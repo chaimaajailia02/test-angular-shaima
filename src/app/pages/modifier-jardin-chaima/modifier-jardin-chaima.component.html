@@ -1,0 +1,26 @@
+<h2>Modifier un Jardin</h2>
+
+<form [formGroup]="form" (ngSubmit)="update()">
+
+  <label>Adresse :</label>
+  <input type="text" formControlName="adresse">
+  <div *ngIf="form.get('adresse')?.touched && form.get('adresse')?.invalid">
+    <small *ngIf="form.get('adresse')?.errors?.['required']">Adresse obligatoire</small>
+    <small *ngIf="form.get('adresse')?.errors?.['minlength']">Minimum 5 caractères</small>
+  </div>
+
+  <label>Surface :</label>
+  <input type="number" formControlName="surface">
+  <div *ngIf="form.get('surface')?.touched && form.get('surface')?.invalid">
+    <small *ngIf="form.get('surface')?.errors?.['required']">Surface obligatoire</small>
+    <small *ngIf="form.get('surface')?.errors?.['min']">Minimum 50</small>
+  </div>
+
+  <label>Date Entretien :</label>
+  <input type="date" formControlName="dateEntretien">
+
+  <label>Statut :</label>
+  <input type="checkbox" formControlName="statut">
+
+  <button type="submit" [disabled]="form.invalid">Modifier</button>
+</form>
